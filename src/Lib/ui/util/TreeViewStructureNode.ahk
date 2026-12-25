@@ -1,12 +1,15 @@
 #Requires AutoHotkey v2.0
 
 class TreeViewStructureNode {
+
     name := ""
     children := []
+    data := ""
 
-    __New(name, children := []) {
+    __New(name, children := [], data := "") {
         this.name := name
         this.children := children.Clone()
+        this.data := data
     }
 
     addChild(childNode) {
@@ -21,7 +24,6 @@ class TreeViewStructureNode {
     }
 }
 
-
 ; root := new TreeViewStructureNode("Animals")
 ; root.addChild(new TreeViewStructureNode("Mammals", [
 ;     new TreeViewStructureNode("Dog"),
@@ -31,8 +33,6 @@ class TreeViewStructureNode {
 ;     new TreeViewStructureNode("Eagle"),
 ;     new TreeViewStructureNode("Parrot")
 ; ]))
-
-
 
 ; data := [
 ;     new TreeNode("Animals", [
@@ -51,9 +51,7 @@ class TreeViewStructureNode {
 ;     ])
 ; ]
 
-
 ; {
-
 
 ; 	"Backups":[
 ;         "Creating Backups":[

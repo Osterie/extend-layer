@@ -13,6 +13,7 @@
 #Include <Util\NetworkUtils\NetworkChecker>
 
 #Include <ui\updatesAndBackupsTab\UpdatesAndBackupsTab>
+#Include <ui\notesTab\NotesTab>
 #Include <ui\documentationTab\DocumentationTab>
 
 #Include <ui\Util\DomainSpecificGui>
@@ -113,7 +114,7 @@ Class ExtraKeyboardsApplication extends DomainSpecificGui{
 
     ; Creates the tabs for the application
     CreateTabs(){
-        Tab := this.Add("Tab3", "yp+40 xm", ["Keyboards","Change Action Settings","Documentation", "Updates and Backups"])
+        Tab := this.Add("Tab3", "yp+40 xm", ["Keyboards","Change Action Settings","Documentation", "Updates and Backups", "Notes"])
         Tab.UseTab(1)
         this.CreateKeyboardsTab()
 
@@ -125,6 +126,9 @@ Class ExtraKeyboardsApplication extends DomainSpecificGui{
 
         Tab.UseTab(4)
         this.createUpdatesAndBackupsTab()
+
+        Tab.UseTab(5)
+        this.createNotesTab()
 
         Tab.UseTab(0) ; subsequently-added controls will not belong to the tab control.
     }
@@ -264,6 +268,11 @@ Class ExtraKeyboardsApplication extends DomainSpecificGui{
     createUpdatesAndBackupsTab(){
         UpdatesAndBackupsTab_ := UpdatesAndBackupsTab(this)
         UpdatesAndBackupsTab_.createTab()
+    }
+
+    createNotesTab(){
+        notesTab_ := NotesTab()
+        notesTab_.createTab(this)
     }
 
     destroy(){

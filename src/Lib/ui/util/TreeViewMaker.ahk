@@ -5,26 +5,26 @@
 class TreeViewMaker {
 
     treeView := ""
+    itemDataMap := Map()
+
     invisibleTabNames := []
 
     invisibleTabs := ""
 
-
-    getInvisibleTabs(){
+    getInvisibleTabs() {
         return this.invisibleTabs
     }
 
-
     createElementsForGuiOld(guiObject, arrayOfValues, icon := -1) {
-        If !(arrayOfValues is Array){
-			throw Error("Object type not supported.", -1, Format("<Object at 0x{:p}>", ObjPtr(object)))
+        if !(arrayOfValues is Array) {
+            throw Error("Object type not supported.", -1, Format("<Object at 0x{:p}>", ObjPtr(object)))
         }
-        
+
         ImageListID := this.GetCustomImages()
         ; TODO should be able to pass options for treeview
         this.treeView := guiObject.Add("TreeView", "r20 ImageList" . ImageListID)
         this.treeView.Opt("-Redraw")
-        
+
         loop arrayOfValues.Length {
             this.treeView.Add(arrayOfValues[A_Index], 0, "Icon" . icon)
         }
@@ -33,13 +33,13 @@ class TreeViewMaker {
     }
 
     ; Creates TreeView from a single root node or an array of root nodes
-    createElementsForGui(guiObject, root, options := "r20", icon := -1,  useInvisibleTabs := false) {
+    createElementsForGui(guiObject, root, options := "r20", icon := -1, useInvisibleTabs := false) {
         ImageListID := this.GetCustomImages()
-        
+
         this.treeView := guiObject.Add("TreeView", options . " ImageList" . ImageListID)
 
         this.invisibleTabNames := []
-    
+
         if (Type(root) = "Array") {
             for _, node in root
                 this.AddNodeRecursive(node, icon)
@@ -59,11 +59,12 @@ class TreeViewMaker {
 
     ; Recursive helper function
     AddNodeRecursive(node, icon := -1, parentId := 0) {
-        if !(node is TreeViewStructureNode){
+        if !(node is TreeViewStructureNode) {
             throw TypeError("AddNodeRecursive() expects a TreeViewStructureNode object")
         }
 
         itemId := this.treeView.Add(node.name, parentId, "Icon" . icon)
+        this.itemDataMap[itemId] := node.data
         this.invisibleTabNames.Push(node.name)
 
         if (node.hasChildren()) {
@@ -72,7 +73,6 @@ class TreeViewMaker {
             }
         }
     }
-
 
     AddEventAction(eventType, action) {
         this.treeView.OnEvent(eventType, action)
@@ -90,5 +90,14 @@ class TreeViewMaker {
     ; TODO this might not work as i want it to...
     GetSelectionText() {
         return this.treeView.GetText(this.treeView.GetSelection())
+    }
+
+    GetSelectionData() {
+        selectedId := this.treeView.GetSelection()
+
+        if (!this.itemDataMap.Has(selectedId))
+            return ""
+
+        return this.itemDataMap[selectedId]
     }
 }
